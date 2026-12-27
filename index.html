@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="HTTP APIのリクエストとレスポンスをブラウザーで検証。登録不要・日本語の開発ツール。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https: http:; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>APIテストスタジオ</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script></head>
+<body><header><a class="brand" href="./"><span class="mark" aria-hidden="true">↔</span><span>APIテストスタジオ<small>リクエストを送信・検証する</small></span></a><a class="guide-link" href="#guide">使い方</a></header>
+<main>
+<section class="intro"><div><p class="eyebrow">開発ツール</p><h1>APIの動作を確認する</h1><p>送信内容を組み立て、応答の状態・時間・内容をチェックします。</p></div><span class="privacy">保存なし・登録不要</span></section>
+<div class="workspace">
+<section class="panel request" aria-labelledby="request-title">
+<div class="panel-head"><h2 id="request-title"><span class="num">1</span> リクエスト</h2><button id="sample" class="subtle" type="button">サンプルを読み込む</button></div>
+<div class="mode-line"><label for="mode">送信モード</label><select id="mode"><option value="mock">模擬応答（通信しない）</option><option value="real">実際のAPIに送信</option></select></div>
+<p class="hint" id="mode-note">最初は模擬応答で操作を試せます。</p>
+<div class="endpoint"><label>メソッド<select id="method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select></label><label class="grow">送信先 URL<input id="url" type="url" value="https://example.invalid/api/items" autocomplete="off" spellcheck="false" maxlength="4096" required></label></div>
+<div class="tabs" role="tablist" aria-label="送信内容"><button role="tab" aria-selected="true" aria-controls="query-panel" id="tab-query">クエリ</button><button role="tab" aria-selected="false" aria-controls="headers-panel" id="tab-headers" tabindex="-1">ヘッダー</button><button role="tab" aria-selected="false" aria-controls="auth-panel" id="tab-auth" tabindex="-1">認証</button><button role="tab" aria-selected="false" aria-controls="body-panel" id="tab-body" tabindex="-1">本文</button></div>
+<div id="query-panel" class="pane" role="tabpanel" aria-labelledby="tab-query"><div class="pane-heading"><div><h3>クエリパラメーター</h3><p class="hint">URLの末尾に付ける条件です。自動で文字を変換します。</p></div><button id="add-query" class="outlined" type="button">＋ 追加</button></div><div class="rows" id="query-list"></div></div>
+<div id="headers-panel" class="pane" role="tabpanel" aria-labelledby="tab-headers" hidden><div class="pane-heading"><div><h3>追加ヘッダー</h3><p class="hint">ヘッダー名と値を指定します。一部はブラウザーから送信できません。</p></div><button id="add-header" class="outlined">＋ 追加</button></div><div class="rows" id="header-list"></div></div>
+<div id="auth-panel" class="pane" role="tabpanel" aria-labelledby="tab-auth" hidden><h3>認証情報</h3><p class="hint">このページを閉じると消えます。認証情報は保存せず、送信先にだけ送られます。</p><label>認証方式<select id="auth"><option value="none">なし</option><option value="bearer">Bearer トークン</option><option value="basic">Basic 認証</option></select></label><label id="username-label" hidden>ユーザー名<input id="username" autocomplete="off" maxlength="4096"></label><label id="secret-label" hidden><span id="secret-name">認証情報</span><input id="secret" type="password" autocomplete="off" maxlength="4096"></label></div>
+<div id="body-panel" class="pane" role="tabpanel" aria-labelledby="tab-body" hidden><h3>送信本文</h3><p id="body-hint" class="hint">JSONまたはテキストを送信できます。</p><label>形式<select id="body-type"><option value="none">本文なし</option><option value="json">JSON</option><option value="text">テキスト</option></select></label><label id="body-label" hidden>本文<textarea id="body" rows="9" spellcheck="false" autocomplete="off" placeholder='{"name":"サンプル"}'></textarea></label><button id="format-body" class="outlined" type="button" hidden>JSON整形</button></div>
+<div class="request-foot"><label>制限時間<select id="timeout"><option value="5000">5秒</option><option value="15000" selected>15秒</option><option value="30000">30秒</option><option value="60000">60秒</option></select></label><button id="clear" class="subtle" type="button">入力をクリア</button><button id="cancel" class="outlined" type="button" disabled>中止</button><button class="primary" id="send" type="button">模擬応答を試す <span aria-hidden="true">→</span></button></div>
+<p id="request-error" class="error" role="alert"></p><div class="notice"><strong>実際の通信について</strong><p>送信を押すと、URL・認証・ヘッダー・本文が指定先に送られます。自分または許可されたAPIだけで使用してください。HTTPSページではHTTP通信が制限されます。</p></div>
+</section>
+<section class="panel response" aria-labelledby="response-title"><div class="panel-head"><h2 id="response-title"><span class="num">2</span> レスポンス</h2><span id="result-mode" class="pill">未送信</span></div>
+<div class="metrics"><div><span>状態</span><strong id="result-status">―</strong></div><div><span>所要時間</span><strong id="result-time">―</strong></div><div><span>取得サイズ</span><strong id="result-size">―</strong></div></div>
+<p id="response-notice" class="hint" role="status">送信するとここに応答が表示されます。</p>
+<div class="tabs" role="tablist" aria-label="応答内容"><button id="tab-response" role="tab" aria-selected="true" aria-controls="response-panel">本文</button><button id="tab-result-headers" role="tab" aria-selected="false" aria-controls="result-headers-panel" tabindex="-1">ヘッダー</button><button id="tab-curl" role="tab" aria-selected="false" aria-controls="curl-panel" tabindex="-1">curl の例</button></div>
+<div class="pane result-pane" id="response-panel" role="tabpanel" aria-labelledby="tab-response"><div class="response-tools"><label class="search"><span class="sr">本文内を検索</span><input id="search" placeholder="本文内を検索" type="search"></label><button class="outlined" id="pretty" disabled>JSON整形</button><button class="outlined" id="copy-response" disabled>コピー</button></div><p id="matches" class="hint" aria-live="polite"></p><pre id="result-body" tabindex="0" aria-label="応答本文">まだ応答がありません。</pre></div>
+<div class="pane result-pane" id="result-headers-panel" role="tabpanel" aria-labelledby="tab-result-headers" hidden><p class="hint">CORSで公開されているヘッダーのみ表示されます。</p><pre id="result-headers" tabindex="0">まだ応答がありません。</pre></div>
+<div class="pane result-pane" id="curl-panel" role="tabpanel" aria-labelledby="tab-curl" hidden><p class="hint">秘密漏洩防止のため、URL、ヘッダー値、本文などをすべて置き換えた例です。実際の値はご自身で入力してください。</p><div class="response-tools"><button id="copy-curl" class="outlined" disabled>例をコピー</button></div><pre id="result-curl" tabindex="0">リクエストを送信すると例が表示されます。</pre></div>
+</section>
+</div>
+<details id="guide" class="guide"><summary>使い方と注意点</summary><ol><li>模擬応答でサンプルを読み込み、送信ボタンを押す。</li><li>自分のAPIで試す場合は送信モードを切り替え、URLと送信内容を指定する。</li><li>応答の状態、時間、本文を確認する。JSONを整形したり、検索したりできます。</li></ol><p>このツールには中継サーバーがありません。API側でこのページのオリジンをCORSで許可していない場合は取得できません。Cookie、リダイレクト、ブラウザー制限のヘッダーは送信しません。APIの秘密や内容はブラウザーに永続保存されません。ただし、コピーする応答には機密情報が含まれる可能性があります。</p></details>
+<footer><span>APIテストスタジオ</span><a href="https://github.com/Unify-BOT/api-test-studio">ソースコード・日本語説明書</a></footer>
+<p id="toast" role="status" class="toast"></p>
+</main></body></html>
