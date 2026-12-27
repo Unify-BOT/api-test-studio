@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 280" role="img" aria-labelledby="title desc">
 <title id="title">APIテストスタジオの操作イメージ</title><desc id="desc">リクエスト、送信、レスポンスの3ステップ。例示用に模擬応答を使用。</desc>
-<rect width="980" height="280" rx="10" fill="#f4f6f8"/>
+<rect width="980" height="280" rx="10" fill="#f6f5f3"/>
 <g font-family="sans-serif" fill="#172633">
 <text x="28" y="36" font-size="20" font-weight="bold">使い方は3ステップ</text><text x="952" y="36" text-anchor="end" fill="#5c6b77" font-size="13">操作イメージ・模擬データ</text>
-<g fill="white" stroke="#d8dfe5"><rect x="28" y="58" width="300" height="194" rx="8"/><rect x="340" y="58" width="300" height="194" rx="8"/><rect x="652" y="58" width="300" height="194" rx="8"/></g>
-<g fill="#176c63"><rect x="46" y="76" width="28" height="28" rx="4"/><rect x="358" y="76" width="28" height="28" rx="4"/><rect x="670" y="76" width="28" height="28" rx="4"/></g>
+<g fill="white" stroke="#d9d7d2"><rect x="28" y="58" width="300" height="194" rx="8"/><rect x="340" y="58" width="300" height="194" rx="8"/><rect x="652" y="58" width="300" height="194" rx="8"/></g>
+<g fill="#a33e1d"><rect x="46" y="76" width="28" height="28" rx="4"/><rect x="358" y="76" width="28" height="28" rx="4"/><rect x="670" y="76" width="28" height="28" rx="4"/></g>
 <g fill="#fff" font-weight="bold" font-size="16" text-anchor="middle"><text x="60" y="96">1</text><text x="372" y="96">2</text><text x="684" y="96">3</text></g>
 <g font-size="17" font-weight="bold"><text x="84" y="96">リクエストを組む</text><text x="396" y="96">送信して確認</text><text x="708" y="96">レスポンスを見る</text></g>
-<rect x="46" y="123" width="264" height="44" fill="#f5f7f8" stroke="#d8dfe5" rx="5"/><text x="58" y="150" font-size="14" fill="#176c63" font-weight="bold">GET</text><text x="105" y="150" font-size="13">https://example.invalid/api</text>
+<rect x="46" y="123" width="264" height="44" fill="#f5f7f8" stroke="#d9d7d2" rx="5"/><text x="58" y="150" font-size="14" fill="#a33e1d" font-weight="bold">GET</text><text x="105" y="150" font-size="13">https://example.invalid/api</text>
 <text x="46" y="192" font-size="13" fill="#5c6b77">URL、クエリ、認証、本文を指定</text><text x="46" y="219" font-size="13" fill="#5c6b77">最初は模擬応答で練習</text>
-<rect x="358" y="125" width="264" height="42" rx="5" fill="#176c63"/><text x="490" y="151" fill="#fff" font-size="15" text-anchor="middle" font-weight="bold">模擬応答を試す →</text><text x="358" y="193" font-size="13" fill="#5c6b77">実際のAPIに送る場合は確認画面</text><text x="358" y="219" font-size="13" fill="#5c6b77">許可された宛先だけに送信</text>
-<text x="670" y="136" font-size="13" fill="#5c6b77">状態　　所要時間</text><text x="670" y="162" font-size="24" fill="#176c63" font-weight="bold">200　　160 ms</text><rect x="670" y="178" width="264" height="48" rx="5" fill="#18242e"/><text x="685" y="208" fill="#e2e9ef" font-family="monospace" font-size="15">{"ok": true}</text>
+<rect x="358" y="125" width="264" height="42" rx="5" fill="#a33e1d"/><text x="490" y="151" fill="#fff" font-size="15" text-anchor="middle" font-weight="bold">模擬応答を試す →</text><text x="358" y="193" font-size="13" fill="#5c6b77">実際のAPIに送る場合は確認画面</text><text x="358" y="219" font-size="13" fill="#5c6b77">許可された宛先だけに送信</text>
+<text x="670" y="136" font-size="13" fill="#5c6b77">状態　　所要時間</text><text x="670" y="162" font-size="24" fill="#a33e1d" font-weight="bold">200　　160 ms</text><rect x="670" y="178" width="264" height="48" rx="5" fill="#292b2e"/><text x="685" y="208" fill="#e2e9ef" font-family="monospace" font-size="15">{"ok": true}</text>
 </g></svg>
